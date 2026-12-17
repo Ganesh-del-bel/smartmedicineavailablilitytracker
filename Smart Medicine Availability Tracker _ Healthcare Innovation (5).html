@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<!-- saved from url=(0029)http://localhost:8765/#finder -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Medicine Availability Tracker | Healthcare Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Smart Medicine Availability Tracker _ Healthcare Innovation_files/css2" rel="stylesheet">
+  <link rel="stylesheet" href="./Smart Medicine Availability Tracker _ Healthcare Innovation_files/styles.css">
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="http://localhost:8765/#finder" class="brand" data-nav="finder">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>MedTrack</strong>
+          <small>Smart Medicine Availability Tracker</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="finder">Medicine Finder</button>
+        <button class="nav-btn" data-view="stores">Medical Stores &amp; Map</button>
+        <button class="nav-btn" data-view="about">Project Abstract</button>
+        <button class="nav-btn nav-login-pill" data-view="login" id="navLoginBtn">
+          <span class="status-dot" id="navUserDot"></span>
+          <span id="navLoginLabel">Login</span>
+        </button>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <button class="nav-btn active" data-view="finder">Medicine Finder</button>
+      <button class="nav-btn" data-view="stores">Medical Stores &amp; Map</button>
+      <button class="nav-btn" data-view="about">Project Abstract</button>
+      <button class="nav-btn" data-view="login" id="mobileLoginLabel">Login / Account</button>
+    </div>
+  </header>
+
+  <!-- Active User Banner (shown when logged in) -->
+  <div class="session-bar hidden" id="sessionBar">
+    <div class="container session-bar-inner">
+      <div class="session-info">
+        <span class="badge badge-teal" id="sessionRoleBadge">Patient</span>
+        <span id="sessionGreeting">Signed in</span>
+      </div>
+      <div class="session-actions">
+        <button class="btn-link" id="viewReservationsBtn">My Reservations (<span id="reservationCount">0</span>)</button>
+        <button class="btn-link danger" id="logoutBtn">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <!-- ==================== VIEW 1: MEDICINE FINDER ==================== -->
+    <section class="view active" id="view-finder">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="domain-pill">
+              <span class="pulse-dot"></span>
+              Domain: Healthcare Innovation • Live Pharmacy Stock Network
+            </div>
+            <h1>Find Prescribed Medicines in Nearby Pharmacies Instantly.</h1>
+            <p class="hero-subtitle">
+              Stop visiting multiple medical stores in emergencies. Check real-time stock, medicine categories, exact store locations, and contact details before you step out.
+            </p>
+
+            <!-- Search Card -->
+            <div class="search-panel">
+              <div class="search-input-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="medicineSearchInput" placeholder="Search medicine (e.g. Insulin, Metformin, Azithromycin, Inhaler) or area..." autocomplete="off">
+                <button class="clear-btn hidden" id="clearSearchBtn" aria-label="Clear search">×</button>
+              </div>
+              <button class="btn btn-primary" id="searchActionBtn">Track Availability</button>
+            </div>
+
+            <!-- Quick Search Tags -->
+            <div class="quick-tags">
+              <span>Popular searches:</span>
+              <button class="tag-chip" data-query="Insulin">Insulin</button>
+              <button class="tag-chip" data-query="Epinephrine">Epinephrine</button>
+              <button class="tag-chip" data-query="Azithromycin">Azithromycin</button>
+              <button class="tag-chip" data-query="Inhaler">Inhaler</button>
+              <button class="tag-chip" data-query="Metformin">Metformin</button>
+              <button class="tag-chip" data-query="Paracetamol">Paracetamol</button>
+            </div>
+          </div>
+
+          <div class="hero-summary-card">
+            <div class="summary-header">
+              <h3>Live Network Snapshot</h3>
+              <span class="badge badge-emerald">Active</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-num" id="statStoresCount">6</span>
+                <span class="stat-label">Verified Medical Stores</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="statMedicinesCount">33</span>
+                <span class="stat-label">Tracked Medicines</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="stat247Count">3</span>
+                <span class="stat-label">Open 24/7 Stores</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">6</span>
+                <span class="stat-label">Medicine Categories</span>
+              </div>
+            </div>
+            <div class="team-mini">
+              <small>Project Team</small>
+              <p>G. Sanjana • P. Varshini • G. Lavanya • B. Ganesh Kumar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category & Filter Toolbar -->
+      <div class="container filter-section">
+        <div class="category-chips" id="categoryChips">
+        <button class="cat-chip active" data-cat="all">
+          All Types
+        </button>
+      
+        <button class="cat-chip " data-cat="Chronic Care">
+          Chronic Care (Diabetes &amp; BP)
+        </button>
+      
+        <button class="cat-chip " data-cat="Cardiac &amp; Cholesterol">
+          Cardiac &amp; Cholesterol
+        </button>
+      
+        <button class="cat-chip " data-cat="Antibiotics">
+          Antibiotics
+        </button>
+      
+        <button class="cat-chip " data-cat="Respiratory &amp; Inhalers">
+          Respiratory &amp; Inhalers
+        </button>
+      
+        <button class="cat-chip " data-cat="Emergency &amp; Critical Care">
+          Emergency &amp; Critical Care
+        </button>
+      
+        <button class="cat-chip " data-cat="Pain Relief &amp; Fever">
+          Pain Relief &amp; Fever
+        </button>
+      </div>
+        <div class="filter-toggles">
+          <label class="toggle-label">
+            <input type="checkbox" id="onlyInStockToggle">
+            <span>In Stock Only</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="only247Toggle">
+            <span>Open 24/7</span>
+          </label>
+          <select id="sortSelect" class="sort-select" aria-label="Sort results">
+            <option value="distance">Sort: Nearest Store</option>
+            <option value="stock">Sort: Highest Stock</option>
+            <option value="price-asc">Sort: Price Low to High</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Live Availability Results -->
+      <div class="container results-section">
+        <div class="section-head">
+          <div>
+            <h2 id="resultsHeading">All Medicine Types Across Nearby Medical Stores</h2>
+            <p id="resultsSubheading">33 listings found across verified local pharmacies</p>
+          </div>
+          <button class="btn btn-outline" data-view-jump="stores">Explore Store Locations &amp; Map →</button>
+        </div>
+
+        <div class="medicine-results-grid" id="medicineResultsGrid">
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Insulin Glargine (Lantus 100 IU/mL)</h3>
+                <p class="med-generic">Insulin Glargine • Pre-filled Pen (3 mL)</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (18 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Chronic Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Apollo Wellness Pharmacy</strong>
+                <span class="distance-tag">0.6 km away</span>
+              </div>
+              <p class="med-store-loc">Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22</p>
+              <p class="med-store-loc">Phone: +91 98490 11223 • Updated 3 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹625</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="apollo-wellness">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="apollo-wellness" data-reserve-med="m-101">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Metformin HCl 500mg SR (Glycomet)</h3>
+                <p class="med-generic">Metformin Hydrochloride • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (84 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Chronic Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Apollo Wellness Pharmacy</strong>
+                <span class="distance-tag">0.6 km away</span>
+              </div>
+              <p class="med-store-loc">Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22</p>
+              <p class="med-store-loc">Phone: +91 98490 11223 • Updated 3 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹48</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="apollo-wellness">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="apollo-wellness" data-reserve-med="m-102">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Epinephrine Auto-Injector 0.3mg</h3>
+                <p class="med-generic">Adrenaline • Single Emergency Pen</p>
+              </div>
+              <span class="badge badge-amber">Low Stock (4 left)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Emergency &amp; Critical Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Apollo Wellness Pharmacy</strong>
+                <span class="distance-tag">0.6 km away</span>
+              </div>
+              <p class="med-store-loc">Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22</p>
+              <p class="med-store-loc">Phone: +91 98490 11223 • Updated 3 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹1450</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="apollo-wellness">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="apollo-wellness" data-reserve-med="m-103">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Salbutamol Inhaler 100mcg (Asthalin)</h3>
+                <p class="med-generic">Salbutamol Sulphate • 200 MDI Inhaler</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (27 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Respiratory &amp; Inhalers</span>
+              <span class="badge badge-slate">OTC</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Apollo Wellness Pharmacy</strong>
+                <span class="distance-tag">0.6 km away</span>
+              </div>
+              <p class="med-store-loc">Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22</p>
+              <p class="med-store-loc">Phone: +91 98490 11223 • Updated 3 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹162</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="apollo-wellness">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="apollo-wellness" data-reserve-med="m-104">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Atorvastatin 20mg (Atorva)</h3>
+                <p class="med-generic">Atorvastatin • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (46 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Cardiac &amp; Cholesterol</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Apollo Wellness Pharmacy</strong>
+                <span class="distance-tag">0.6 km away</span>
+              </div>
+              <p class="med-store-loc">Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22</p>
+              <p class="med-store-loc">Phone: +91 98490 11223 • Updated 3 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹138</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="apollo-wellness">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="apollo-wellness" data-reserve-med="m-105">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Dolo 650mg (Paracetamol)</h3>
+                <p class="med-generic">Paracetamol IP • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (120 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Pain Relief &amp; Fever</span>
+              <span class="badge badge-slate">OTC</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Apollo Wellness Pharmacy</strong>
+                <span class="distance-tag">0.6 km away</span>
+              </div>
+              <p class="med-store-loc">Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22</p>
+              <p class="med-store-loc">Phone: +91 98490 11223 • Updated 3 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹34</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="apollo-wellness">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="apollo-wellness" data-reserve-med="m-106">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Amlodipine 5mg (Amlong)</h3>
+                <p class="med-generic">Amlodipine Besilate • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (65 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Chronic Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>MedPlus Care Point</strong>
+                <span class="distance-tag">1.2 km away</span>
+              </div>
+              <p class="med-store-loc">Shop 3 &amp; 4, Gandhi Nagar Main Circle, Near Lotus Bakery</p>
+              <p class="med-store-loc">Phone: +91 98490 44556 • Updated 7 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹42</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="medplus-care">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="medplus-care" data-reserve-med="m-201">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Clopidogrel 75mg + Aspirin 75mg</h3>
+                <p class="med-generic">Clopidogrel &amp; Aspirin • Strip of 15 Capsules</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (32 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Cardiac &amp; Cholesterol</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>MedPlus Care Point</strong>
+                <span class="distance-tag">1.2 km away</span>
+              </div>
+              <p class="med-store-loc">Shop 3 &amp; 4, Gandhi Nagar Main Circle, Near Lotus Bakery</p>
+              <p class="med-store-loc">Phone: +91 98490 44556 • Updated 7 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹112</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="medplus-care">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="medplus-care" data-reserve-med="m-202">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Azithromycin 500mg (Azithral)</h3>
+                <p class="med-generic">Azithromycin • Strip of 5 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (22 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Antibiotics</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>MedPlus Care Point</strong>
+                <span class="distance-tag">1.2 km away</span>
+              </div>
+              <p class="med-store-loc">Shop 3 &amp; 4, Gandhi Nagar Main Circle, Near Lotus Bakery</p>
+              <p class="med-store-loc">Phone: +91 98490 44556 • Updated 7 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹119</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="medplus-care">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="medplus-care" data-reserve-med="m-203">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Budesonide + Formoterol Inhaler (Foracort 200)</h3>
+                <p class="med-generic">Budesonide / Formoterol • 120 MDI Inhaler</p>
+              </div>
+              <span class="badge badge-amber">Low Stock (5 left)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Respiratory &amp; Inhalers</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>MedPlus Care Point</strong>
+                <span class="distance-tag">1.2 km away</span>
+              </div>
+              <p class="med-store-loc">Shop 3 &amp; 4, Gandhi Nagar Main Circle, Near Lotus Bakery</p>
+              <p class="med-store-loc">Phone: +91 98490 44556 • Updated 7 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹385</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="medplus-care">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="medplus-care" data-reserve-med="m-204">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Ibuprofen 400mg (Brufen)</h3>
+                <p class="med-generic">Ibuprofen • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (74 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Pain Relief &amp; Fever</span>
+              <span class="badge badge-slate">OTC</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>MedPlus Care Point</strong>
+                <span class="distance-tag">1.2 km away</span>
+              </div>
+              <p class="med-store-loc">Shop 3 &amp; 4, Gandhi Nagar Main Circle, Near Lotus Bakery</p>
+              <p class="med-store-loc">Phone: +91 98490 44556 • Updated 7 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹29</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="medplus-care">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="medplus-care" data-reserve-med="m-205">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Insulin Glargine (Lantus 100 IU/mL)</h3>
+                <p class="med-generic">Insulin Glargine • Pre-filled Pen (3 mL)</p>
+              </div>
+              <span class="badge badge-rose">Out of Stock</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Chronic Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>MedPlus Care Point</strong>
+                <span class="distance-tag">1.2 km away</span>
+              </div>
+              <p class="med-store-loc">Shop 3 &amp; 4, Gandhi Nagar Main Circle, Near Lotus Bakery</p>
+              <p class="med-store-loc">Phone: +91 98490 44556 • Updated 7 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹625</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="medplus-care">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="medplus-care" data-reserve-med="m-206" disabled="">
+                  Unavailable
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Nitroglycerin Sublingual 0.5mg (Sorbitrate)</h3>
+                <p class="med-generic">Isosorbide Dinitrate / GTN • Bottle of 30 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (29 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Emergency &amp; Critical Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>LifeLine 24/7 Medicals</strong>
+                <span class="distance-tag">1.8 km away</span>
+              </div>
+              <p class="med-store-loc">Gate No. 2, City General Hospital Road, Ground Floor</p>
+              <p class="med-store-loc">Phone: +91 98490 77889 • Updated 2 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹58</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="lifeline-247">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="lifeline-247" data-reserve-med="m-301">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Epinephrine Auto-Injector 0.3mg</h3>
+                <p class="med-generic">Adrenaline • Single Emergency Pen</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (11 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Emergency &amp; Critical Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>LifeLine 24/7 Medicals</strong>
+                <span class="distance-tag">1.8 km away</span>
+              </div>
+              <p class="med-store-loc">Gate No. 2, City General Hospital Road, Ground Floor</p>
+              <p class="med-store-loc">Phone: +91 98490 77889 • Updated 2 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹1450</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="lifeline-247">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="lifeline-247" data-reserve-med="m-302">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Amoxicillin + Clavulanate 625mg (Augmentin)</h3>
+                <p class="med-generic">Co-Amoxiclav • Strip of 10 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (41 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Antibiotics</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>LifeLine 24/7 Medicals</strong>
+                <span class="distance-tag">1.8 km away</span>
+              </div>
+              <p class="med-store-loc">Gate No. 2, City General Hospital Road, Ground Floor</p>
+              <p class="med-store-loc">Phone: +91 98490 77889 • Updated 2 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹205</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="lifeline-247">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="lifeline-247" data-reserve-med="m-303">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Ceftriaxone 1g Injection</h3>
+                <p class="med-generic">Ceftriaxone Sodium • Vial + Sterile Water</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (19 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Antibiotics</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>LifeLine 24/7 Medicals</strong>
+                <span class="distance-tag">1.8 km away</span>
+              </div>
+              <p class="med-store-loc">Gate No. 2, City General Hospital Road, Ground Floor</p>
+              <p class="med-store-loc">Phone: +91 98490 77889 • Updated 2 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹68</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="lifeline-247">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="lifeline-247" data-reserve-med="m-304">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Metoprolol Succinate 50mg (Betaloc)</h3>
+                <p class="med-generic">Metoprolol • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (38 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Cardiac &amp; Cholesterol</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>LifeLine 24/7 Medicals</strong>
+                <span class="distance-tag">1.8 km away</span>
+              </div>
+              <p class="med-store-loc">Gate No. 2, City General Hospital Road, Ground Floor</p>
+              <p class="med-store-loc">Phone: +91 98490 77889 • Updated 2 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹96</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="lifeline-247">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="lifeline-247" data-reserve-med="m-305">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Dolo 650mg (Paracetamol)</h3>
+                <p class="med-generic">Paracetamol IP • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (95 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Pain Relief &amp; Fever</span>
+              <span class="badge badge-slate">OTC</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>LifeLine 24/7 Medicals</strong>
+                <span class="distance-tag">1.8 km away</span>
+              </div>
+              <p class="med-store-loc">Gate No. 2, City General Hospital Road, Ground Floor</p>
+              <p class="med-store-loc">Phone: +91 98490 77889 • Updated 2 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹34</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="lifeline-247">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="lifeline-247" data-reserve-med="m-306">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Metformin 500mg Generic (BPPI)</h3>
+                <p class="med-generic">Metformin Hydrochloride • Strip of 10 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (140 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Chronic Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Sri Sai Jan Aushadhi Kendra</strong>
+                <span class="distance-tag">2.3 km away</span>
+              </div>
+              <p class="med-store-loc">No. 18, Station Road, Opposite Central Bus Stand</p>
+              <p class="med-store-loc">Phone: +91 98491 22334 • Updated 11 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹12</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="jan-aushadhi">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="jan-aushadhi" data-reserve-med="m-401">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Telmisartan 40mg Generic</h3>
+                <p class="med-generic">Telmisartan IP • Strip of 10 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (76 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Chronic Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Sri Sai Jan Aushadhi Kendra</strong>
+                <span class="distance-tag">2.3 km away</span>
+              </div>
+              <p class="med-store-loc">No. 18, Station Road, Opposite Central Bus Stand</p>
+              <p class="med-store-loc">Phone: +91 98491 22334 • Updated 11 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹18</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="jan-aushadhi">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="jan-aushadhi" data-reserve-med="m-402">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Atorvastatin 10mg Generic</h3>
+                <p class="med-generic">Atorvastatin IP • Strip of 10 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (52 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Cardiac &amp; Cholesterol</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Sri Sai Jan Aushadhi Kendra</strong>
+                <span class="distance-tag">2.3 km away</span>
+              </div>
+              <p class="med-store-loc">No. 18, Station Road, Opposite Central Bus Stand</p>
+              <p class="med-store-loc">Phone: +91 98491 22334 • Updated 11 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹15</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="jan-aushadhi">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="jan-aushadhi" data-reserve-med="m-403">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Amoxicillin 500mg Capsules</h3>
+                <p class="med-generic">Amoxicillin IP • Strip of 10 Capsules</p>
+              </div>
+              <span class="badge badge-amber">Low Stock (6 left)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Antibiotics</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Sri Sai Jan Aushadhi Kendra</strong>
+                <span class="distance-tag">2.3 km away</span>
+              </div>
+              <p class="med-store-loc">No. 18, Station Road, Opposite Central Bus Stand</p>
+              <p class="med-store-loc">Phone: +91 98491 22334 • Updated 11 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹26</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="jan-aushadhi">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="jan-aushadhi" data-reserve-med="m-404">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Paracetamol 500mg + ORS Electrolyte Pack</h3>
+                <p class="med-generic">Paracetamol / Oral Rehydration Salts • Combo Pack</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (88 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Pain Relief &amp; Fever</span>
+              <span class="badge badge-slate">OTC</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>Sri Sai Jan Aushadhi Kendra</strong>
+                <span class="distance-tag">2.3 km away</span>
+              </div>
+              <p class="med-store-loc">No. 18, Station Road, Opposite Central Bus Stand</p>
+              <p class="med-store-loc">Phone: +91 98491 22334 • Updated 11 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹24</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="jan-aushadhi">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="jan-aushadhi" data-reserve-med="m-405">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Budesonide + Formoterol Inhaler (Foracort 200)</h3>
+                <p class="med-generic">Budesonide / Formoterol • 120 MDI Inhaler</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (19 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Respiratory &amp; Inhalers</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>GreenCross Health Pharmacy</strong>
+                <span class="distance-tag">3.1 km away</span>
+              </div>
+              <p class="med-store-loc">Lane 3, Jubilee Hills Colony, Near Park View Clinic</p>
+              <p class="med-store-loc">Phone: +91 98492 55667 • Updated 9 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹385</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="greencross-health">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="greencross-health" data-reserve-med="m-501">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Levosalbutamol Respules (Levolin 1.25mg)</h3>
+                <p class="med-generic">Levosalbutamol • Pack of 5 Respules</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (34 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Respiratory &amp; Inhalers</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>GreenCross Health Pharmacy</strong>
+                <span class="distance-tag">3.1 km away</span>
+              </div>
+              <p class="med-store-loc">Lane 3, Jubilee Hills Colony, Near Park View Clinic</p>
+              <p class="med-store-loc">Phone: +91 98492 55667 • Updated 9 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹78</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="greencross-health">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="greencross-health" data-reserve-med="m-502">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Montelukast 10mg + Levocetirizine 5mg</h3>
+                <p class="med-generic">Montelukast / Levocetirizine • Strip of 10 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (44 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Respiratory &amp; Inhalers</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>GreenCross Health Pharmacy</strong>
+                <span class="distance-tag">3.1 km away</span>
+              </div>
+              <p class="med-store-loc">Lane 3, Jubilee Hills Colony, Near Park View Clinic</p>
+              <p class="med-store-loc">Phone: +91 98492 55667 • Updated 9 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹145</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="greencross-health">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="greencross-health" data-reserve-med="m-503">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Cefixime 200mg (Taxim-O)</h3>
+                <p class="med-generic">Cefixime • Strip of 10 Tablets</p>
+              </div>
+              <span class="badge badge-rose">Out of Stock</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Antibiotics</span>
+              <span class="badge badge-slate">Rx Required</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>GreenCross Health Pharmacy</strong>
+                <span class="distance-tag">3.1 km away</span>
+              </div>
+              <p class="med-store-loc">Lane 3, Jubilee Hills Colony, Near Park View Clinic</p>
+              <p class="med-store-loc">Phone: +91 98492 55667 • Updated 9 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹109</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="greencross-health">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="greencross-health" data-reserve-med="m-504" disabled="">
+                  Unavailable
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Paracetamol Pediatric Suspension (Calpol 250mg)</h3>
+                <p class="med-generic">Paracetamol Oral Suspension • 60 mL Bottle</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (25 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Pain Relief &amp; Fever</span>
+              <span class="badge badge-slate">OTC</span>
+              
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>GreenCross Health Pharmacy</strong>
+                <span class="distance-tag">3.1 km away</span>
+              </div>
+              <p class="med-store-loc">Lane 3, Jubilee Hills Colony, Near Park View Clinic</p>
+              <p class="med-store-loc">Phone: +91 98492 55667 • Updated 9 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹49</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="greencross-health">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="greencross-health" data-reserve-med="m-505">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Insulin Aspart (NovoRapid FlexPen)</h3>
+                <p class="med-generic">Insulin Aspart • Pre-filled Pen (3 mL)</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (14 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Chronic Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>CareFirst Specialty Chemist</strong>
+                <span class="distance-tag">3.8 km away</span>
+              </div>
+              <p class="med-store-loc">Tower B Ground Floor, Tech Park Avenue, Phase 1</p>
+              <p class="med-store-loc">Phone: +91 98493 88990 • Updated 4 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹790</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="carefirst-specialty">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="carefirst-specialty" data-reserve-med="m-601">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Rosuvastatin 20mg (Rosuvas)</h3>
+                <p class="med-generic">Rosuvastatin • Strip of 15 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (28 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Cardiac &amp; Cholesterol</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>CareFirst Specialty Chemist</strong>
+                <span class="distance-tag">3.8 km away</span>
+              </div>
+              <p class="med-store-loc">Tower B Ground Floor, Tech Park Avenue, Phase 1</p>
+              <p class="med-store-loc">Phone: +91 98493 88990 • Updated 4 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹265</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="carefirst-specialty">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="carefirst-specialty" data-reserve-med="m-602">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Apixaban 5mg (Eliquis)</h3>
+                <p class="med-generic">Apixaban • Strip of 10 Tablets</p>
+              </div>
+              <span class="badge badge-amber">Low Stock (7 left)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Cardiac &amp; Cholesterol</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>CareFirst Specialty Chemist</strong>
+                <span class="distance-tag">3.8 km away</span>
+              </div>
+              <p class="med-store-loc">Tower B Ground Floor, Tech Park Avenue, Phase 1</p>
+              <p class="med-store-loc">Phone: +91 98493 88990 • Updated 4 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹680</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="carefirst-specialty">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="carefirst-specialty" data-reserve-med="m-603">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Naloxone Nasal Spray 4mg</h3>
+                <p class="med-generic">Naloxone HCl • Single Nasal Device</p>
+              </div>
+              <span class="badge badge-amber">Low Stock (6 left)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Emergency &amp; Critical Care</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>CareFirst Specialty Chemist</strong>
+                <span class="distance-tag">3.8 km away</span>
+              </div>
+              <p class="med-store-loc">Tower B Ground Floor, Tech Park Avenue, Phase 1</p>
+              <p class="med-store-loc">Phone: +91 98493 88990 • Updated 4 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹1120</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="carefirst-specialty">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="carefirst-specialty" data-reserve-med="m-604">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <h3 class="med-title">Azithromycin 500mg (Azithral)</h3>
+                <p class="med-generic">Azithromycin • Strip of 5 Tablets</p>
+              </div>
+              <span class="badge badge-emerald">In Stock (31 units)</span>
+            </div>
+
+            <div class="med-meta-row">
+              <span class="badge badge-blue">Antibiotics</span>
+              <span class="badge badge-slate">Rx Required</span>
+              <span class="badge badge-teal">Open 24/7</span>
+            </div>
+
+            <div class="med-store-box">
+              <div class="med-store-head">
+                <strong>CareFirst Specialty Chemist</strong>
+                <span class="distance-tag">3.8 km away</span>
+              </div>
+              <p class="med-store-loc">Tower B Ground Floor, Tech Park Avenue, Phase 1</p>
+              <p class="med-store-loc">Phone: +91 98493 88990 • Updated 4 mins ago</p>
+            </div>
+
+            <div class="med-card-footer">
+              <div class="price-block">
+                <strong>₹119</strong>
+                <small>Estimated MRP</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline" data-locate-store="carefirst-specialty">Location</button>
+                <button class="btn btn-sm btn-primary" data-reserve-store="carefirst-specialty" data-reserve-med="m-605">
+                  Reserve Hold
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MEDICAL STORES & LOCATIONS ==================== -->
+    <section class="view" id="view-stores">
+      <div class="container page-header">
+        <div>
+          <span class="domain-pill">Pharmacy Locator &amp; Inventory</span>
+          <h1>Example Medical Stores, Locations &amp; Medicine Types</h1>
+          <p>Select a pin on the map or browse any pharmacy below to inspect its exact location, contact info, and categorized medicine availability.</p>
+        </div>
+        <div class="store-filter-inline">
+          <input type="text" id="storeSearchInput" placeholder="Filter stores by name, area, or medicine type...">
+        </div>
+      </div>
+
+      <div class="container locator-layout">
+        <!-- Interactive City Locator Map -->
+        <div class="map-card">
+          <div class="map-card-header">
+            <div>
+              <h3>Nearby Pharmacy Location Map</h3>
+              <small>Click any pharmacy pin to view address &amp; available medicine types</small>
+            </div>
+            <div class="map-legend">
+              <span><i class="dot dot-user"></i> You</span>
+              <span><i class="dot dot-247"></i> 24/7 Store</span>
+              <span><i class="dot dot-open"></i> Regular Store</span>
+            </div>
+          </div>
+
+          <div class="svg-map-wrap" id="interactiveMapWrap">
+            <svg viewBox="0 0 800 460" class="city-map-svg" role="img" aria-label="Interactive Map of Nearby Medical Stores">
+              <defs>
+                <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="1"></path>
+                </pattern>
+              </defs>
+              <!-- Background & City Blocks -->
+              <rect width="800" height="460" fill="#F8FAFC" rx="12"></rect>
+              <rect width="800" height="460" fill="url(#gridPattern)" rx="12"></rect>
+
+              <!-- Parks & Water Features -->
+              <rect x="40" y="250" width="130" height="90" rx="14" fill="#DCFCE7" stroke="#BBF7D0"></rect>
+              <text x="105" y="299" text-anchor="middle" fill="#15803D" font-size="11" font-weight="600">Central Park</text>
+
+              <rect x="470" y="55" width="110" height="75" rx="14" fill="#DBEAFE" stroke="#BFDBFE"></rect>
+              <text x="525" y="96" text-anchor="middle" fill="#1D4ED8" font-size="11" font-weight="600">City Lake</text>
+
+              <!-- Main Roads -->
+              <path d="M 0 180 L 800 180" stroke="#CBD5E1" stroke-width="14"></path>
+              <path d="M 0 180 L 800 180" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10,8"></path>
+              <text x="140" y="172" fill="#475569" font-size="11" font-weight="700">MG ROAD</text>
+
+              <path d="M 380 0 L 380 460" stroke="#CBD5E1" stroke-width="14"></path>
+              <path d="M 380 0 L 380 460" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10,8"></path>
+              <text x="392" y="438" fill="#475569" font-size="11" font-weight="700">HOSPITAL AVE</text>
+
+              <path d="M 110 390 L 730 90" stroke="#E2E8F0" stroke-width="10"></path>
+              <text x="615" y="160" fill="#64748B" font-size="10" font-weight="600" transform="rotate(-24 615 160)">STATION LINK RD</text>
+
+              <!-- Distance Rings from Patient -->
+              <circle cx="380" cy="220" r="95" fill="none" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.45"></circle>
+              <circle cx="380" cy="220" r="190" fill="none" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.3"></circle>
+              <circle cx="380" cy="220" r="290" fill="none" stroke="#0D9488" stroke-width="1.2" stroke-dasharray="5,5" opacity="0.2"></circle>
+              <text x="458" y="292" fill="#0F766E" font-size="10" font-weight="600">1 km</text>
+              <text x="532" y="364" fill="#0F766E" font-size="10" font-weight="600">2.5 km</text>
+
+              <!-- Patient Current Location -->
+              <g class="user-pin" transform="translate(380, 220)">
+                <circle r="18" fill="#0D9488" opacity="0.18"></circle>
+                <circle r="8" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <rect x="-42" y="14" width="84" height="20" rx="10" fill="#0F172A"></rect>
+                <text y="28" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">Your Location</text>
+              </g>
+
+              <!-- Dynamic Pharmacy Pins Container -->
+              <g id="mapPinsGroup">
+          <g class="map-pin" data-pin-store="apollo-wellness" transform="translate(336, 165.6)">
+            <circle r="24" fill="#059669" opacity="0.22"></circle>
+            <circle class="pin-circle" r="14" fill="#059669" stroke="#FFFFFF" stroke-width="3.5"></circle>
+            <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">6</text>
+            <g transform="translate(0, -22)">
+              <rect x="-74" y="-14" width="148" height="20" rx="6" fill="#0F172A" stroke="#0F172A"></rect>
+              <text y="0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">
+                Apollo Wellness (0.6 km)
+              </text>
+            </g>
+          </g>
+        
+          <g class="map-pin" data-pin-store="medplus-care" transform="translate(192, 110.39999999999999)">
+            
+            <circle class="pin-circle" r="11" fill="#0284c7" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">5</text>
+            <g transform="translate(0, -22)">
+              <rect x="-74" y="-14" width="148" height="20" rx="6" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+              <text y="0" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">
+                MedPlus Care (1.2 km)
+              </text>
+            </g>
+          </g>
+        
+          <g class="map-pin" data-pin-store="lifeline-247" transform="translate(544, 239.20000000000002)">
+            
+            <circle class="pin-circle" r="11" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">6</text>
+            <g transform="translate(0, -22)">
+              <rect x="-74" y="-14" width="148" height="20" rx="6" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+              <text y="0" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">
+                LifeLine 24/7 (1.8 km)
+              </text>
+            </g>
+          </g>
+        
+          <g class="map-pin" data-pin-store="jan-aushadhi" transform="translate(272, 340.4)">
+            
+            <circle class="pin-circle" r="11" fill="#0284c7" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">5</text>
+            <g transform="translate(0, -22)">
+              <rect x="-74" y="-14" width="148" height="20" rx="6" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+              <text y="0" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">
+                Sri Sai (2.3 km)
+              </text>
+            </g>
+          </g>
+        
+          <g class="map-pin" data-pin-store="greencross-health" transform="translate(608, 92)">
+            
+            <circle class="pin-circle" r="11" fill="#0284c7" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">4</text>
+            <g transform="translate(0, -22)">
+              <rect x="-74" y="-14" width="148" height="20" rx="6" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+              <text y="0" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">
+                GreenCross Health (3.1 km)
+              </text>
+            </g>
+          </g>
+        
+          <g class="map-pin" data-pin-store="carefirst-specialty" transform="translate(656, 358.8)">
+            
+            <circle class="pin-circle" r="11" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <text y="4" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">5</text>
+            <g transform="translate(0, -22)">
+              <rect x="-74" y="-14" width="148" height="20" rx="6" fill="#FFFFFF" stroke="#CBD5E1"></rect>
+              <text y="0" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">
+                CareFirst Specialty (3.8 km)
+              </text>
+            </g>
+          </g>
+        </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Selected Store Quick Spotlight -->
+        <aside class="store-spotlight" id="storeSpotlight">
+      <div class="store-title-row">
+        <span class="badge badge-emerald">Open 24/7</span>
+        <span class="distance-tag">0.6 km away</span>
+      </div>
+      <h3>Apollo Wellness Pharmacy</h3>
+      <p class="muted">24/7 Emergency, Cold-Chain Insulin &amp; Chronic Care Hub</p>
+
+      <div class="spotlight-meta">
+        <div><strong>Location:</strong> Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22</div>
+        <div><strong>Coordinates:</strong> 17.4412° N, 78.3915° E</div>
+        <div><strong>Hours:</strong> Open 24 Hours (Emergency Desk Active)</div>
+        <div><strong>Contact:</strong> +91 98490 11223</div>
+        <div><strong>Inventory:</strong> 6 of 6 tracked medicines currently in stock</div>
+      </div>
+
+      <div>
+        <strong style="font-size: 0.84rem; display: block; margin-bottom: 6px;">Medicine Types Available Here:</strong>
+        <div class="spotlight-types">
+          <span class="badge badge-teal">Chronic Care</span><span class="badge badge-teal">Emergency &amp; Critical Care</span><span class="badge badge-teal">Respiratory &amp; Inhalers</span><span class="badge badge-teal">Cardiac &amp; Cholesterol</span><span class="badge badge-teal">Pain Relief &amp; Fever</span>
+        </div>
+      </div>
+
+      <div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-primary btn-sm" id="spotlightDirectionsBtn">View GPS &amp; Directions</button>
+        <button class="btn btn-outline btn-sm" id="spotlightJumpBtn">Jump to Store Inventory ↓</button>
+      </div>
+    </aside>
+      </div>
+
+      <!-- Full Directory of Medical Stores & Categorized Inventory -->
+      <div class="container stores-directory" id="storesDirectory">
+          <article class="store-detail-card highlighted" id="store-card-apollo-wellness">
+            <div class="store-detail-header">
+              <div>
+                <div class="store-title-row">
+                  <h3>Apollo Wellness Pharmacy</h3>
+                  <span class="badge badge-teal">Verified Store</span>
+                  <span class="badge badge-emerald">24/7 Emergency</span>
+                </div>
+                <p class="muted">24/7 Emergency, Cold-Chain Insulin &amp; Chronic Care Hub</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-outline" data-focus-pin="apollo-wellness">Highlight on Map</button>
+                <button class="btn btn-sm btn-primary" data-modal-store="apollo-wellness">Directions &amp; Contact</button>
+              </div>
+            </div>
+
+            <div class="store-info-grid">
+              <div class="store-info-item">
+                <strong>Store Location</strong>
+                Plot 14, MG Road, Sector 4, Opposite Metro Pillar 22
+              </div>
+              <div class="store-info-item">
+                <strong>Distance &amp; GPS</strong>
+                0.6 km away (17.4412, 78.3915)
+              </div>
+              <div class="store-info-item">
+                <strong>Operating Hours</strong>
+                Open 24 Hours (Emergency Desk Active)
+              </div>
+              <div class="store-info-item">
+                <strong>Contact Details</strong>
+                +91 98490 11223 • Updated 3 mins ago
+              </div>
+            </div>
+
+            <div class="store-types-bar">
+              <span class="label">Types of Medicines Available:</span>
+              <span class="badge badge-blue">Chronic Care</span><span class="badge badge-blue">Emergency &amp; Critical Care</span><span class="badge badge-blue">Respiratory &amp; Inhalers</span><span class="badge badge-blue">Cardiac &amp; Cholesterol</span><span class="badge badge-blue">Pain Relief &amp; Fever</span>
+            </div>
+
+            <div class="inventory-table-wrap">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Medicine Type</th>
+                    <th>Form / Pack</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td>
+                        <strong>Insulin Glargine (Lantus 100 IU/mL)</strong><br>
+                        <small class="muted">Insulin Glargine</small>
+                      </td>
+                      <td><span class="badge badge-slate">Chronic Care</span></td>
+                      <td>Pre-filled Pen (3 mL)</td>
+                      <td><strong>₹625</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (18 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="apollo-wellness" data-dir-reserve-med="m-101">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Metformin HCl 500mg SR (Glycomet)</strong><br>
+                        <small class="muted">Metformin Hydrochloride</small>
+                      </td>
+                      <td><span class="badge badge-slate">Chronic Care</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹48</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (84 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="apollo-wellness" data-dir-reserve-med="m-102">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Epinephrine Auto-Injector 0.3mg</strong><br>
+                        <small class="muted">Adrenaline</small>
+                      </td>
+                      <td><span class="badge badge-slate">Emergency &amp; Critical Care</span></td>
+                      <td>Single Emergency Pen</td>
+                      <td><strong>₹1450</strong></td>
+                      <td><span class="badge badge-amber">Low Stock (4 left)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="apollo-wellness" data-dir-reserve-med="m-103">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Salbutamol Inhaler 100mcg (Asthalin)</strong><br>
+                        <small class="muted">Salbutamol Sulphate</small>
+                      </td>
+                      <td><span class="badge badge-slate">Respiratory &amp; Inhalers</span></td>
+                      <td>200 MDI Inhaler</td>
+                      <td><strong>₹162</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (27 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="apollo-wellness" data-dir-reserve-med="m-104">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Atorvastatin 20mg (Atorva)</strong><br>
+                        <small class="muted">Atorvastatin</small>
+                      </td>
+                      <td><span class="badge badge-slate">Cardiac &amp; Cholesterol</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹138</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (46 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="apollo-wellness" data-dir-reserve-med="m-105">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Dolo 650mg (Paracetamol)</strong><br>
+                        <small class="muted">Paracetamol IP</small>
+                      </td>
+                      <td><span class="badge badge-slate">Pain Relief &amp; Fever</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹34</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (120 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="apollo-wellness" data-dir-reserve-med="m-106">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </article>
+        
+          <article class="store-detail-card " id="store-card-medplus-care">
+            <div class="store-detail-header">
+              <div>
+                <div class="store-title-row">
+                  <h3>MedPlus Care Point</h3>
+                  <span class="badge badge-teal">Verified Store</span>
+                  
+                </div>
+                <p class="muted">Chronic Medications, Cardiac Care &amp; Antibiotics</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-outline" data-focus-pin="medplus-care">Highlight on Map</button>
+                <button class="btn btn-sm btn-primary" data-modal-store="medplus-care">Directions &amp; Contact</button>
+              </div>
+            </div>
+
+            <div class="store-info-grid">
+              <div class="store-info-item">
+                <strong>Store Location</strong>
+                Shop 3 &amp; 4, Gandhi Nagar Main Circle, Near Lotus Bakery
+              </div>
+              <div class="store-info-item">
+                <strong>Distance &amp; GPS</strong>
+                1.2 km away (17.4458, 78.3842)
+              </div>
+              <div class="store-info-item">
+                <strong>Operating Hours</strong>
+                07:00 AM – 11:00 PM Daily
+              </div>
+              <div class="store-info-item">
+                <strong>Contact Details</strong>
+                +91 98490 44556 • Updated 7 mins ago
+              </div>
+            </div>
+
+            <div class="store-types-bar">
+              <span class="label">Types of Medicines Available:</span>
+              <span class="badge badge-blue">Chronic Care</span><span class="badge badge-blue">Cardiac &amp; Cholesterol</span><span class="badge badge-blue">Antibiotics</span><span class="badge badge-blue">Respiratory &amp; Inhalers</span><span class="badge badge-blue">Pain Relief &amp; Fever</span>
+            </div>
+
+            <div class="inventory-table-wrap">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Medicine Type</th>
+                    <th>Form / Pack</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td>
+                        <strong>Amlodipine 5mg (Amlong)</strong><br>
+                        <small class="muted">Amlodipine Besilate</small>
+                      </td>
+                      <td><span class="badge badge-slate">Chronic Care</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹42</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (65 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="medplus-care" data-dir-reserve-med="m-201">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Clopidogrel 75mg + Aspirin 75mg</strong><br>
+                        <small class="muted">Clopidogrel &amp; Aspirin</small>
+                      </td>
+                      <td><span class="badge badge-slate">Cardiac &amp; Cholesterol</span></td>
+                      <td>Strip of 15 Capsules</td>
+                      <td><strong>₹112</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (32 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="medplus-care" data-dir-reserve-med="m-202">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Azithromycin 500mg (Azithral)</strong><br>
+                        <small class="muted">Azithromycin</small>
+                      </td>
+                      <td><span class="badge badge-slate">Antibiotics</span></td>
+                      <td>Strip of 5 Tablets</td>
+                      <td><strong>₹119</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (22 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="medplus-care" data-dir-reserve-med="m-203">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Budesonide + Formoterol Inhaler (Foracort 200)</strong><br>
+                        <small class="muted">Budesonide / Formoterol</small>
+                      </td>
+                      <td><span class="badge badge-slate">Respiratory &amp; Inhalers</span></td>
+                      <td>120 MDI Inhaler</td>
+                      <td><strong>₹385</strong></td>
+                      <td><span class="badge badge-amber">Low Stock (5 left)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="medplus-care" data-dir-reserve-med="m-204">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Ibuprofen 400mg (Brufen)</strong><br>
+                        <small class="muted">Ibuprofen</small>
+                      </td>
+                      <td><span class="badge badge-slate">Pain Relief &amp; Fever</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹29</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (74 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="medplus-care" data-dir-reserve-med="m-205">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Insulin Glargine (Lantus 100 IU/mL)</strong><br>
+                        <small class="muted">Insulin Glargine</small>
+                      </td>
+                      <td><span class="badge badge-slate">Chronic Care</span></td>
+                      <td>Pre-filled Pen (3 mL)</td>
+                      <td><strong>₹625</strong></td>
+                      <td><span class="badge badge-rose">Out of Stock</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="medplus-care" data-dir-reserve-med="m-206" disabled="">
+                          Out
+                        </button>
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </article>
+        
+          <article class="store-detail-card " id="store-card-lifeline-247">
+            <div class="store-detail-header">
+              <div>
+                <div class="store-title-row">
+                  <h3>LifeLine 24/7 Medicals</h3>
+                  <span class="badge badge-teal">Verified Store</span>
+                  <span class="badge badge-emerald">24/7 Emergency</span>
+                </div>
+                <p class="muted">Critical Care, Emergency Injectables &amp; Broad-Spectrum Antibiotics</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-outline" data-focus-pin="lifeline-247">Highlight on Map</button>
+                <button class="btn btn-sm btn-primary" data-modal-store="lifeline-247">Directions &amp; Contact</button>
+              </div>
+            </div>
+
+            <div class="store-info-grid">
+              <div class="store-info-item">
+                <strong>Store Location</strong>
+                Gate No. 2, City General Hospital Road, Ground Floor
+              </div>
+              <div class="store-info-item">
+                <strong>Distance &amp; GPS</strong>
+                1.8 km away (17.4369, 78.4018)
+              </div>
+              <div class="store-info-item">
+                <strong>Operating Hours</strong>
+                Open 24 Hours (Hospital Gate Pharmacy)
+              </div>
+              <div class="store-info-item">
+                <strong>Contact Details</strong>
+                +91 98490 77889 • Updated 2 mins ago
+              </div>
+            </div>
+
+            <div class="store-types-bar">
+              <span class="label">Types of Medicines Available:</span>
+              <span class="badge badge-blue">Emergency &amp; Critical Care</span><span class="badge badge-blue">Antibiotics</span><span class="badge badge-blue">Cardiac &amp; Cholesterol</span><span class="badge badge-blue">Pain Relief &amp; Fever</span>
+            </div>
+
+            <div class="inventory-table-wrap">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Medicine Type</th>
+                    <th>Form / Pack</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td>
+                        <strong>Nitroglycerin Sublingual 0.5mg (Sorbitrate)</strong><br>
+                        <small class="muted">Isosorbide Dinitrate / GTN</small>
+                      </td>
+                      <td><span class="badge badge-slate">Emergency &amp; Critical Care</span></td>
+                      <td>Bottle of 30 Tablets</td>
+                      <td><strong>₹58</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (29 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="lifeline-247" data-dir-reserve-med="m-301">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Epinephrine Auto-Injector 0.3mg</strong><br>
+                        <small class="muted">Adrenaline</small>
+                      </td>
+                      <td><span class="badge badge-slate">Emergency &amp; Critical Care</span></td>
+                      <td>Single Emergency Pen</td>
+                      <td><strong>₹1450</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (11 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="lifeline-247" data-dir-reserve-med="m-302">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Amoxicillin + Clavulanate 625mg (Augmentin)</strong><br>
+                        <small class="muted">Co-Amoxiclav</small>
+                      </td>
+                      <td><span class="badge badge-slate">Antibiotics</span></td>
+                      <td>Strip of 10 Tablets</td>
+                      <td><strong>₹205</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (41 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="lifeline-247" data-dir-reserve-med="m-303">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Ceftriaxone 1g Injection</strong><br>
+                        <small class="muted">Ceftriaxone Sodium</small>
+                      </td>
+                      <td><span class="badge badge-slate">Antibiotics</span></td>
+                      <td>Vial + Sterile Water</td>
+                      <td><strong>₹68</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (19 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="lifeline-247" data-dir-reserve-med="m-304">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Metoprolol Succinate 50mg (Betaloc)</strong><br>
+                        <small class="muted">Metoprolol</small>
+                      </td>
+                      <td><span class="badge badge-slate">Cardiac &amp; Cholesterol</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹96</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (38 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="lifeline-247" data-dir-reserve-med="m-305">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Dolo 650mg (Paracetamol)</strong><br>
+                        <small class="muted">Paracetamol IP</small>
+                      </td>
+                      <td><span class="badge badge-slate">Pain Relief &amp; Fever</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹34</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (95 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="lifeline-247" data-dir-reserve-med="m-306">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </article>
+        
+          <article class="store-detail-card " id="store-card-jan-aushadhi">
+            <div class="store-detail-header">
+              <div>
+                <div class="store-title-row">
+                  <h3>Sri Sai Jan Aushadhi Kendra</h3>
+                  <span class="badge badge-teal">Verified Store</span>
+                  
+                </div>
+                <p class="muted">Affordable Generic Medicines for Diabetes, BP &amp; Everyday Care</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-outline" data-focus-pin="jan-aushadhi">Highlight on Map</button>
+                <button class="btn btn-sm btn-primary" data-modal-store="jan-aushadhi">Directions &amp; Contact</button>
+              </div>
+            </div>
+
+            <div class="store-info-grid">
+              <div class="store-info-item">
+                <strong>Store Location</strong>
+                No. 18, Station Road, Opposite Central Bus Stand
+              </div>
+              <div class="store-info-item">
+                <strong>Distance &amp; GPS</strong>
+                2.3 km away (17.4315, 78.3879)
+              </div>
+              <div class="store-info-item">
+                <strong>Operating Hours</strong>
+                08:00 AM – 10:00 PM (Mon–Sun)
+              </div>
+              <div class="store-info-item">
+                <strong>Contact Details</strong>
+                +91 98491 22334 • Updated 11 mins ago
+              </div>
+            </div>
+
+            <div class="store-types-bar">
+              <span class="label">Types of Medicines Available:</span>
+              <span class="badge badge-blue">Chronic Care</span><span class="badge badge-blue">Cardiac &amp; Cholesterol</span><span class="badge badge-blue">Antibiotics</span><span class="badge badge-blue">Pain Relief &amp; Fever</span>
+            </div>
+
+            <div class="inventory-table-wrap">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Medicine Type</th>
+                    <th>Form / Pack</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td>
+                        <strong>Metformin 500mg Generic (BPPI)</strong><br>
+                        <small class="muted">Metformin Hydrochloride</small>
+                      </td>
+                      <td><span class="badge badge-slate">Chronic Care</span></td>
+                      <td>Strip of 10 Tablets</td>
+                      <td><strong>₹12</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (140 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="jan-aushadhi" data-dir-reserve-med="m-401">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Telmisartan 40mg Generic</strong><br>
+                        <small class="muted">Telmisartan IP</small>
+                      </td>
+                      <td><span class="badge badge-slate">Chronic Care</span></td>
+                      <td>Strip of 10 Tablets</td>
+                      <td><strong>₹18</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (76 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="jan-aushadhi" data-dir-reserve-med="m-402">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Atorvastatin 10mg Generic</strong><br>
+                        <small class="muted">Atorvastatin IP</small>
+                      </td>
+                      <td><span class="badge badge-slate">Cardiac &amp; Cholesterol</span></td>
+                      <td>Strip of 10 Tablets</td>
+                      <td><strong>₹15</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (52 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="jan-aushadhi" data-dir-reserve-med="m-403">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Amoxicillin 500mg Capsules</strong><br>
+                        <small class="muted">Amoxicillin IP</small>
+                      </td>
+                      <td><span class="badge badge-slate">Antibiotics</span></td>
+                      <td>Strip of 10 Capsules</td>
+                      <td><strong>₹26</strong></td>
+                      <td><span class="badge badge-amber">Low Stock (6 left)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="jan-aushadhi" data-dir-reserve-med="m-404">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Paracetamol 500mg + ORS Electrolyte Pack</strong><br>
+                        <small class="muted">Paracetamol / Oral Rehydration Salts</small>
+                      </td>
+                      <td><span class="badge badge-slate">Pain Relief &amp; Fever</span></td>
+                      <td>Combo Pack</td>
+                      <td><strong>₹24</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (88 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="jan-aushadhi" data-dir-reserve-med="m-405">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </article>
+        
+          <article class="store-detail-card " id="store-card-greencross-health">
+            <div class="store-detail-header">
+              <div>
+                <div class="store-title-row">
+                  <h3>GreenCross Health Pharmacy</h3>
+                  <span class="badge badge-teal">Verified Store</span>
+                  
+                </div>
+                <p class="muted">Respiratory Care, Nebulizer Solutions &amp; Pediatric Relief</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-outline" data-focus-pin="greencross-health">Highlight on Map</button>
+                <button class="btn btn-sm btn-primary" data-modal-store="greencross-health">Directions &amp; Contact</button>
+              </div>
+            </div>
+
+            <div class="store-info-grid">
+              <div class="store-info-item">
+                <strong>Store Location</strong>
+                Lane 3, Jubilee Hills Colony, Near Park View Clinic
+              </div>
+              <div class="store-info-item">
+                <strong>Distance &amp; GPS</strong>
+                3.1 km away (17.4501, 78.4045)
+              </div>
+              <div class="store-info-item">
+                <strong>Operating Hours</strong>
+                08:00 AM – 10:30 PM Daily
+              </div>
+              <div class="store-info-item">
+                <strong>Contact Details</strong>
+                +91 98492 55667 • Updated 9 mins ago
+              </div>
+            </div>
+
+            <div class="store-types-bar">
+              <span class="label">Types of Medicines Available:</span>
+              <span class="badge badge-blue">Respiratory &amp; Inhalers</span><span class="badge badge-blue">Antibiotics</span><span class="badge badge-blue">Pain Relief &amp; Fever</span>
+            </div>
+
+            <div class="inventory-table-wrap">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Medicine Type</th>
+                    <th>Form / Pack</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td>
+                        <strong>Budesonide + Formoterol Inhaler (Foracort 200)</strong><br>
+                        <small class="muted">Budesonide / Formoterol</small>
+                      </td>
+                      <td><span class="badge badge-slate">Respiratory &amp; Inhalers</span></td>
+                      <td>120 MDI Inhaler</td>
+                      <td><strong>₹385</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (19 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="greencross-health" data-dir-reserve-med="m-501">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Levosalbutamol Respules (Levolin 1.25mg)</strong><br>
+                        <small class="muted">Levosalbutamol</small>
+                      </td>
+                      <td><span class="badge badge-slate">Respiratory &amp; Inhalers</span></td>
+                      <td>Pack of 5 Respules</td>
+                      <td><strong>₹78</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (34 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="greencross-health" data-dir-reserve-med="m-502">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Montelukast 10mg + Levocetirizine 5mg</strong><br>
+                        <small class="muted">Montelukast / Levocetirizine</small>
+                      </td>
+                      <td><span class="badge badge-slate">Respiratory &amp; Inhalers</span></td>
+                      <td>Strip of 10 Tablets</td>
+                      <td><strong>₹145</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (44 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="greencross-health" data-dir-reserve-med="m-503">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Cefixime 200mg (Taxim-O)</strong><br>
+                        <small class="muted">Cefixime</small>
+                      </td>
+                      <td><span class="badge badge-slate">Antibiotics</span></td>
+                      <td>Strip of 10 Tablets</td>
+                      <td><strong>₹109</strong></td>
+                      <td><span class="badge badge-rose">Out of Stock</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="greencross-health" data-dir-reserve-med="m-504" disabled="">
+                          Out
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Paracetamol Pediatric Suspension (Calpol 250mg)</strong><br>
+                        <small class="muted">Paracetamol Oral Suspension</small>
+                      </td>
+                      <td><span class="badge badge-slate">Pain Relief &amp; Fever</span></td>
+                      <td>60 mL Bottle</td>
+                      <td><strong>₹49</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (25 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="greencross-health" data-dir-reserve-med="m-505">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </article>
+        
+          <article class="store-detail-card " id="store-card-carefirst-specialty">
+            <div class="store-detail-header">
+              <div>
+                <div class="store-title-row">
+                  <h3>CareFirst Specialty Chemist</h3>
+                  <span class="badge badge-teal">Verified Store</span>
+                  <span class="badge badge-emerald">24/7 Emergency</span>
+                </div>
+                <p class="muted">Specialty Insulin, Cardiac Stent Medications &amp; Emergency Kits</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-outline" data-focus-pin="carefirst-specialty">Highlight on Map</button>
+                <button class="btn btn-sm btn-primary" data-modal-store="carefirst-specialty">Directions &amp; Contact</button>
+              </div>
+            </div>
+
+            <div class="store-info-grid">
+              <div class="store-info-item">
+                <strong>Store Location</strong>
+                Tower B Ground Floor, Tech Park Avenue, Phase 1
+              </div>
+              <div class="store-info-item">
+                <strong>Distance &amp; GPS</strong>
+                3.8 km away (17.4284, 78.4102)
+              </div>
+              <div class="store-info-item">
+                <strong>Operating Hours</strong>
+                Open 24 Hours (Cold-Chain Monitored)
+              </div>
+              <div class="store-info-item">
+                <strong>Contact Details</strong>
+                +91 98493 88990 • Updated 4 mins ago
+              </div>
+            </div>
+
+            <div class="store-types-bar">
+              <span class="label">Types of Medicines Available:</span>
+              <span class="badge badge-blue">Chronic Care</span><span class="badge badge-blue">Cardiac &amp; Cholesterol</span><span class="badge badge-blue">Emergency &amp; Critical Care</span><span class="badge badge-blue">Antibiotics</span>
+            </div>
+
+            <div class="inventory-table-wrap">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Medicine Type</th>
+                    <th>Form / Pack</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                    <tr>
+                      <td>
+                        <strong>Insulin Aspart (NovoRapid FlexPen)</strong><br>
+                        <small class="muted">Insulin Aspart</small>
+                      </td>
+                      <td><span class="badge badge-slate">Chronic Care</span></td>
+                      <td>Pre-filled Pen (3 mL)</td>
+                      <td><strong>₹790</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (14 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="carefirst-specialty" data-dir-reserve-med="m-601">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Rosuvastatin 20mg (Rosuvas)</strong><br>
+                        <small class="muted">Rosuvastatin</small>
+                      </td>
+                      <td><span class="badge badge-slate">Cardiac &amp; Cholesterol</span></td>
+                      <td>Strip of 15 Tablets</td>
+                      <td><strong>₹265</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (28 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="carefirst-specialty" data-dir-reserve-med="m-602">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Apixaban 5mg (Eliquis)</strong><br>
+                        <small class="muted">Apixaban</small>
+                      </td>
+                      <td><span class="badge badge-slate">Cardiac &amp; Cholesterol</span></td>
+                      <td>Strip of 10 Tablets</td>
+                      <td><strong>₹680</strong></td>
+                      <td><span class="badge badge-amber">Low Stock (7 left)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="carefirst-specialty" data-dir-reserve-med="m-603">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Naloxone Nasal Spray 4mg</strong><br>
+                        <small class="muted">Naloxone HCl</small>
+                      </td>
+                      <td><span class="badge badge-slate">Emergency &amp; Critical Care</span></td>
+                      <td>Single Nasal Device</td>
+                      <td><strong>₹1120</strong></td>
+                      <td><span class="badge badge-amber">Low Stock (6 left)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="carefirst-specialty" data-dir-reserve-med="m-604">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                    <tr>
+                      <td>
+                        <strong>Azithromycin 500mg (Azithral)</strong><br>
+                        <small class="muted">Azithromycin</small>
+                      </td>
+                      <td><span class="badge badge-slate">Antibiotics</span></td>
+                      <td>Strip of 5 Tablets</td>
+                      <td><strong>₹119</strong></td>
+                      <td><span class="badge badge-emerald">In Stock (31 units)</span></td>
+                      <td>
+                        <button class="btn btn-sm btn-outline" data-dir-reserve-store="carefirst-specialty" data-dir-reserve-med="m-605">
+                          Reserve
+                        </button>
+                      </td>
+                    </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+    </section>
+
+    <!-- ==================== VIEW 3: PROJECT ABSTRACT & TEAM ==================== -->
+    <section class="view" id="view-about">
+      <div class="container about-wrapper">
+        <div class="about-hero-card">
+          <span class="domain-pill">Domain: Healthcare Innovation</span>
+          <h1>Smart Medicine Availability Tracker</h1>
+          <p class="about-tagline">
+            An Innovative Healthcare Solution to Help Patients Locate Prescribed Medicines in Nearby Pharmacies, Save Time, and Improve Access to Essential Medications.
+          </p>
+          <div class="keywords-row" id="keywordsRow"><span class="badge badge-teal">Healthcare Innovation</span><span class="badge badge-teal">Medicine Availability</span><span class="badge badge-teal">Pharmacy Locator</span><span class="badge badge-teal">Stock Tracking</span><span class="badge badge-teal">Digital Healthcare</span><span class="badge badge-teal">Patient Convenience</span></div>
+        </div>
+
+        <div class="about-grid">
+          <article class="card abstract-card">
+            <h2>Project Abstract</h2>
+            <p id="abstractText">The Smart Medicine Availability Tracker is an innovative healthcare solution designed to address the problem of patients struggling to find prescribed medicines in nearby pharmacies. Many patients, especially those suffering from chronic illnesses and requiring emergency medications, spend valuable time visiting multiple medical stores to check medicine availability. This project aims to develop a smart digital platform that allows users to search for prescribed medicines and identify nearby pharmacies where those medicines are currently available. The system provides medicine availability information, pharmacy location, contact details, and stock updates, helping patients make informed decisions before visiting a pharmacy. It can reduce unnecessary travel, save time, and improve communication between patients and pharmacists. By integrating technology into healthcare services, this solution aims to make essential medicines more accessible and convenient while improving the overall patient experience.</p>
+
+            <div class="workflow-steps">
+              <h3>How the Platform Solves the Problem</h3>
+              <div class="workflow-grid">
+                <div class="wf-item">
+                  <span class="wf-num">01</span>
+                  <h4>Search Prescribed Medicine</h4>
+                  <p>Patients enter a medicine name, generic salt, or category (chronic, cardiac, emergency, antibiotics).</p>
+                </div>
+                <div class="wf-item">
+                  <span class="wf-num">02</span>
+                  <h4>Locate Nearby Pharmacies</h4>
+                  <p>View verified medical stores sorted by distance with street address, 24/7 status, and live map pins.</p>
+                </div>
+                <div class="wf-item">
+                  <span class="wf-num">03</span>
+                  <h4>Verify Stock &amp; Reserve</h4>
+                  <p>Check real-time stock quantities, pricing, and reserve essential medicines before travelling.</p>
+                </div>
+                <div class="wf-item">
+                  <span class="wf-num">04</span>
+                  <h4>Pharmacist Stock Sync</h4>
+                  <p>Registered medical stores log in to update inventory counts immediately for patients.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="card team-card">
+            <h2>Project Team</h2>
+            <p class="muted">Developed under the domain of Healthcare Innovation</p>
+            <div class="team-list" id="teamList">
+          <div class="team-member">
+            <div class="avatar-circle">GS</div>
+            <div>
+              <strong>G. Sanjana</strong>
+              <small>Frontend &amp; UI Architecture</small>
+            </div>
+          </div>
+        
+          <div class="team-member">
+            <div class="avatar-circle">PV</div>
+            <div>
+              <strong>P. Varshini</strong>
+              <small>Pharmacy Data &amp; Inventory Design</small>
+            </div>
+          </div>
+        
+          <div class="team-member">
+            <div class="avatar-circle">GL</div>
+            <div>
+              <strong>G. Lavanya</strong>
+              <small>Location &amp; Locator Systems</small>
+            </div>
+          </div>
+        
+          <div class="team-member">
+            <div class="avatar-circle">BG</div>
+            <div>
+              <strong>B. Ganesh Kumar</strong>
+              <small>Platform Integration &amp; Auth</small>
+            </div>
+          </div>
+        </div>
+
+            <div class="cta-box">
+              <h4>Try the Live System</h4>
+              <p>Sign in with a demo Patient or Pharmacist account on the Login page to test reservations and live stock updates.</p>
+              <button class="btn btn-primary btn-full" data-view-jump="login">Go to Login Page →</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LOGIN & REGISTER PAGE ==================== -->
+    <section class="view" id="view-login">
+      <div class="container login-shell">
+        <div class="login-grid">
+          <!-- Left Clinical Info Panel -->
+          <div class="login-brand-panel">
+            <span class="domain-pill light">Secure Healthcare Access</span>
+            <h2>Welcome to MedTrack</h2>
+            <p>
+              Sign in as a <strong>Patient</strong> to reserve prescribed medicines and track nearby medical stores, or sign in as a <strong>Pharmacist</strong> to manage and broadcast live medicine stock updates.
+            </p>
+
+            <div class="demo-credentials-box">
+              <h4>Quick Demo Accounts (1-Click Sign In)</h4>
+              <div class="demo-account-card">
+                <div>
+                  <strong>Patient Demo</strong>
+                  <small>patient@medtrack.in • Pass: password123</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-light" id="demoPatientBtn">Use Patient</button>
+              </div>
+              <div class="demo-account-card">
+                <div>
+                  <strong>Pharmacist Demo (Apollo Wellness)</strong>
+                  <small>pharmacist@apollo.in • Pass: password123</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-light" id="demoPharmacistBtn">Use Pharmacist</button>
+              </div>
+            </div>
+
+            <ul class="login-benefits">
+              <li>Real-time stock alerts for chronic &amp; emergency medicines</li>
+              <li>Direct pharmacy contact &amp; GPS directions</li>
+              <li>Instant medicine hold requests to avoid wasted trips</li>
+            </ul>
+          </div>
+
+          <!-- Right Login / Sign Up Form Panel -->
+          <div class="login-form-panel">
+            <div class="auth-tabs">
+              <button class="auth-tab active" id="tabSignIn">Sign In</button>
+              <button class="auth-tab" id="tabSignUp">Create Account</button>
+            </div>
+
+            <form id="authForm" novalidate="">
+              <div class="role-selector">
+                <label class="role-option">
+                  <input type="radio" name="authRole" value="patient" checked="">
+                  <span>Patient / Caregiver</span>
+                </label>
+                <label class="role-option">
+                  <input type="radio" name="authRole" value="pharmacist">
+                  <span>Medical Store / Pharmacist</span>
+                </label>
+              </div>
+
+              <div class="form-group hidden" id="fullNameGroup">
+                <label for="authFullName">Full Name / Store Name</label>
+                <input type="text" id="authFullName" placeholder="e.g. G. Sanjana or City Care Pharmacy">
+              </div>
+
+              <div class="form-group">
+                <label for="authEmail">Email Address or Mobile Number</label>
+                <input type="email" id="authEmail" placeholder="Enter your email (e.g. patient@medtrack.in)" required="">
+              </div>
+
+              <div class="form-group">
+                <label for="authPassword">Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="authPassword" placeholder="Enter password" required="">
+                  <button type="button" class="toggle-pass-btn" id="togglePassBtn">Show</button>
+                </div>
+              </div>
+
+              <div class="form-group hidden" id="storeSelectGroup">
+                <label for="authStoreSelect">Select Linked Medical Store</label>
+                <select id="authStoreSelect"><option value="apollo-wellness">Apollo Wellness Pharmacy (MG Road, Sector 4)</option><option value="medplus-care">MedPlus Care Point (Gandhi Nagar)</option><option value="lifeline-247">LifeLine 24/7 Medicals (Hospital Road)</option><option value="jan-aushadhi">Sri Sai Jan Aushadhi Kendra (Station Road)</option><option value="greencross-health">GreenCross Health Pharmacy (Jubilee Hills)</option><option value="carefirst-specialty">CareFirst Specialty Chemist (Tech Park Phase 1)</option></select>
+              </div>
+
+              <div class="form-row-between">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="rememberMeCheck" checked="">
+                  <span>Keep me signed in</span>
+                </label>
+                <span class="helper-note" id="authFeedback"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg" id="authSubmitBtn">Sign In to MedTrack</button>
+            </form>
+
+            <!-- Logged-in Dashboard inside Login View when already authenticated -->
+            <div class="logged-in-panel hidden" id="loggedInDashboard">
+              <div class="logged-in-head">
+                <div>
+                  <span class="badge badge-teal" id="dashRoleBadge">Patient</span>
+                  <h3 id="dashUserName">User</h3>
+                  <p id="dashUserEmail" class="muted"></p>
+                </div>
+                <button class="btn btn-outline" id="dashLogoutBtn">Sign Out</button>
+              </div>
+
+              <!-- Patient Reservations Section -->
+              <div id="patientDashSection" class="dash-section">
+                <h4>Your Medicine Hold Reservations</h4>
+                <div id="reservationsList" class="reservations-list"></div>
+              </div>
+
+              <!-- Pharmacist Live Inventory Manager -->
+              <div id="pharmacistDashSection" class="dash-section hidden">
+                <h4>Pharmacist Live Stock Console (<span id="pharmStoreTitle"></span>)</h4>
+                <p class="muted">Adjust stock quantities below — changes update immediately across the entire Medicine Finder.</p>
+                <div id="pharmacistInventoryTable" class="pharm-inventory-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Smart Medicine Availability Tracker</strong>
+        <p>Domain: Healthcare Innovation • Connecting Patients with Nearby Pharmacies</p>
+      </div>
+      <div class="footer-team">
+        <span>Team: G. Sanjana • P. Varshini • G. Lavanya • B. Ganesh Kumar</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Store Directions & Details Modal -->
+  <div class="modal-backdrop hidden" id="directionsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Pharmacy Location Details</h3>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastNotification" role="status" aria-live="polite"></div>
+
+  <script src="./Smart Medicine Availability Tracker _ Healthcare Innovation_files/data.js.download"></script>
+  <script src="./Smart Medicine Availability Tracker _ Healthcare Innovation_files/app.js.download"></script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span></body></html>
